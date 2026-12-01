@@ -1,28 +1,28 @@
-# nonk8s
-apiVersion: "backstage.io/v1alpha1"
-kind: "Component"
+apiVersion: backstage.io/v1alpha1
+kind: Component
 metadata:
-  name: "smia-kommuneinfo"
+  name: smia-kommuneinfo
   tags:
-  - "public"
+    - public
 spec:
-  type: "service"
-  lifecycle: "production"
-  owner: "smia"
-  system: "kommuneinfo-api"
+  type: service
+  lifecycle: production
+  owner: smia
+  system: system:default/nibas
   providesApis:
-  - "smia-kommuneinfo-api"
+    - api:default/smia-kommuneinfo-api
+
 ---
-apiVersion: "backstage.io/v1alpha1"
-kind: "API"
+apiVersion: backstage.io/v1alpha1
+kind: API
 metadata:
-  name: "smia-kommuneinfo-api"
+  name: smia-kommuneinfo-api
   tags:
-  - "public"
+    - public
 spec:
-  type: "openapi"
-  lifecycle: "production"
-  owner: "smia"
+  type: openapi
+  lifecycle: production
+  owner: smia
   definition: |
     openapi: "3.0.0"
     info:
